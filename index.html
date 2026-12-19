@@ -968,4 +968,789 @@
 
     /* WHATSAPP */
 
-    
+    .whatsapp-float {
+      position: fixed;
+      right: 25px;
+      bottom: 25px;
+      width: 56px;
+      height: 56px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: #167b51;
+      color: white;
+      font-size: 25px;
+      z-index: 900;
+      box-shadow: 0 8px 30px rgba(0,0,0,.4);
+      transition: .3s;
+    }
+
+    .whatsapp-float:hover {
+      transform: translateY(-5px) scale(1.05);
+      background: #1c9b65;
+    }
+
+    /* ANIMAÇÕES DE ENTRADA */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(35px);
+      transition: opacity .8s ease, transform .8s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .delay-1 { transition-delay: .12s; }
+    .delay-2 { transition-delay: .24s; }
+    .delay-3 { transition-delay: .36s; }
+
+    /* RESPONSIVO */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 17px;
+      }
+
+      .about-grid {
+        gap: 40px;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .process-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .contact-grid {
+        gap: 35px;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .nav {
+        height: 72px;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .nav-links {
+        position: absolute;
+        top: 72px;
+        left: 0;
+        width: 100%;
+        display: none;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: rgba(5,6,8,.98);
+        border-bottom: 1px solid var(--line);
+        padding: 12px 5% 22px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .nav-links a {
+        display: block;
+        padding: 14px 0;
+      }
+
+      .nav-cta {
+        display: inline-block !important;
+        text-align: center;
+        margin-top: 10px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 155px 0 80px;
+      }
+
+      .hero h1 {
+        letter-spacing: -3px;
+      }
+
+      .hero-bottom {
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-top: 55px;
+      }
+
+      .scroll-indicator {
+        display: none;
+      }
+
+      section {
+        padding: 80px 0;
+      }
+
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-visual {
+        min-height: 310px;
+        order: 2;
+      }
+
+      .services-heading {
+        display: block;
+      }
+
+      .services-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .process-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project-art {
+        height: 220px;
+      }
+
+      .footer-top,
+      .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .footer-links {
+        gap: 15px;
+      }
+
+      .contact-form {
+        padding: 22px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .process-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-actions .btn {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="loading">
+
+  <!-- ABERTURA DE 5 SEGUNDOS -->
+  <div id="intro" aria-label="YDR Digital">
+    <div class="intro-content">
+      <div class="intro-logo">YDR</div>
+      <div class="intro-line"></div>
+      <div class="intro-subtitle">Beyond the Ordinary</div>
+      <div class="intro-loading"><span></span></div>
+    </div>
+  </div>
+
+  <div class="ambient"></div>
+  <div class="particles" id="particles"></div>
+
+  <!-- MENU -->
+  <header id="header">
+    <div class="container nav">
+      <a href="#inicio" class="brand">YDR<span>.</span></a>
+
+      <button class="menu-toggle" id="menuToggle" aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+        <a href="#contato" class="nav-cta">Solicitar orçamento ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- INÍCIO -->
+    <section class="hero" id="inicio">
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="eyebrow">Digital excellence / 2026</div>
+
+          <h1>
+            Sua marca.<br>
+            <span>Em outro nível.</span>
+          </h1>
+
+          <p class="hero-description">
+            Estratégia, design e tecnologia para transformar ideias
+            em experiências digitais marcantes. Criamos soluções
+            para marcas que não nasceram para ser comuns.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#contato" class="btn">Começar um projeto ↗</a>
+            <a href="#servicos" class="btn btn-outline">Explorar serviços</a>
+          </div>
+
+          <div class="hero-bottom">
+            <div class="hero-stat">
+              <strong>01</strong>
+              <span>Visão estratégica</span>
+            </div>
+            <div class="hero-stat">
+              <strong>02</strong>
+              <span>Design exclusivo</span>
+            </div>
+            <div class="hero-stat">
+              <strong>03</strong>
+              <span>Tecnologia</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-indicator">SCROLL TO EXPLORE ↓</div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre">
+      <div class="container about-grid">
+        <div class="about-copy reveal">
+          <div class="section-label">01 / Sobre a YDR</div>
+          <h2 class="section-title">
+            Não seguimos padrões.<br>
+            <span>Criamos possibilidades.</span>
+          </h2>
+
+          <p>
+            A YDR DIGITAL é uma agência focada em soluções criativas
+            e digitais. Nosso propósito é ajudar marcas e negócios
+            a construírem uma presença profissional no ambiente digital.
+          </p>
+
+          <p>
+            Unimos identidade visual, desenvolvimento web e estratégia
+            para criar projetos com personalidade, funcionalidade
+            e uma apresentação diferenciada.
+          </p>
+
+          <div class="about-highlight">
+            Acreditamos que cada marca tem potencial para ir além.
+            Nosso trabalho é transformar esse potencial em presença digital.
+          </div>
+        </div>
+
+        <div class="about-visual reveal delay-2">
+          <div class="about-monogram">YDR</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVIÇOS -->
+    <section id="servicos">
+      <div class="container">
+        <div class="services-heading reveal">
+          <div>
+            <div class="section-label">02 / O que fazemos</div>
+            <h2 class="section-title">Soluções para <span>ir além.</span></h2>
+            <p class="section-description">
+              Serviços digitais pensados para fortalecer marcas,
+              melhorar experiências e criar novas possibilidades.
+            </p>
+          </div>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card reveal">
+            <div class="service-number">01 / DIGITAL</div>
+            <div class="service-icon">⌘</div>
+            <h3>Criação de sites</h3>
+            <p>
+              Sites institucionais, páginas de vendas e landing pages
+              com design moderno, responsivo e profissional.
+            </p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-number">02 / BRANDING</div>
+            <div class="service-icon">◇</div>
+            <h3>Identidade visual</h3>
+            <p>
+              Construção de identidades visuais que transmitem
+              personalidade, consistência e posicionamento.
+            </p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-number">03 / SOCIAL</div>
+            <div class="service-icon">◎</div>
+            <h3>Social media</h3>
+            <p>
+              Criação de peças visuais e conteúdos para fortalecer
+              a comunicação da marca nas redes sociais.
+            </p>
+          </article>
+
+          <article class="service-card reveal">
+            <div class="service-number">04 / MARKETING</div>
+            <div class="service-icon">↗</div>
+            <h3>Marketing e publicidade</h3>
+            <p>
+              Estratégias de comunicação e materiais criativos
+              para apresentar produtos e serviços.
+            </p>
+          </article>
+
+          <article class="service-card reveal delay-1">
+            <div class="service-number">05 / DESIGN</div>
+            <div class="service-icon">✳</div>
+            <h3>Design gráfico</h3>
+            <p>
+              Materiais gráficos digitais, apresentações,
+              banners e peças personalizadas.
+            </p>
+          </article>
+
+          <article class="service-card reveal delay-2">
+            <div class="service-number">06 / CUSTOM</div>
+            <div class="service-icon">＋</div>
+            <h3>Projetos personalizados</h3>
+            <p>
+              Soluções digitais desenvolvidas de acordo
+              com as necessidades e objetivos de cada cliente.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FRASE DE IMPACTO -->
+    <div class="statement">
+      <div class="container reveal">
+        <div class="section-label">YDR DIGITAL / MANIFESTO</div>
+        <h2>Beyond the <span>Ordinary.</span></h2>
+        <p>
+          O digital não precisa ser comum. Cada detalhe importa.
+          Cada escolha comunica. Cada projeto é uma oportunidade
+          de construir algo extraordinário.
+        </p>
+        <a href="#contato" class="btn">Vamos criar algo ↗</a>
+      </div>
+    </div>
+
+    <!-- PROJETOS -->
+    <section id="projetos">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">03 / Projetos</div>
+          <h2 class="section-title">Ideias transformadas em <span>experiências.</span></h2>
+          <p class="section-description">
+            Um espaço para apresentar projetos, conceitos e soluções
+            desenvolvidas pela YDR DIGITAL.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="project-card reveal">
+            <div class="project-art">
+              <strong>YDR<br>EXPERIENCE</strong>
+            </div>
+            <div class="project-info">
+              <span>Conceito digital</span>
+              <h3>Experiência de marca</h3>
+              <p>
+                Conceito visual que representa a direção estética
+                e tecnológica da YDR DIGITAL.
+              </p>
+            </div>
+          </article>
+
+          <article class="project-card reveal delay-1">
+            <div class="project-art alt">
+              <strong>FUTURE<br>IN DESIGN</strong>
+            </div>
+            <div class="project-info">
+              <span>Direção criativa</span>
+              <h3>Design e inovação</h3>
+              <p>
+                Uma demonstração de linguagem visual, composição
+                e identidade contemporânea.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <p class="project-note">
+          Os trabalhos exibidos nesta seção são conceitos demonstrativos,
+          não projetos apresentados como clientes reais.
+        </p>
+      </div>
+    </section>
+
+    <!-- PROCESSO -->
+    <section id="processo">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">04 / Nosso processo</div>
+          <h2 class="section-title">Da ideia à <span>realidade.</span></h2>
+          <p class="section-description">
+            Um processo organizado para entender, planejar
+            e desenvolver cada projeto.
+          </p>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-item reveal">
+            <span>01 — DISCOVERY</span>
+            <h3>Entendimento</h3>
+            <p>Conhecemos sua ideia, sua marca e os objetivos do projeto.</p>
+          </article>
+
+          <article class="process-item reveal delay-1">
+            <span>02 — STRATEGY</span>
+            <h3>Planejamento</h3>
+            <p>Definimos a direção criativa e a solução mais adequada.</p>
+          </article>
+
+          <article class="process-item reveal delay-2">
+            <span>03 — CREATION</span>
+            <h3>Desenvolvimento</h3>
+            <p>Transformamos o planejamento em uma experiência digital.</p>
+          </article>
+
+          <article class="process-item reveal delay-3">
+            <span>04 — DELIVERY</span>
+            <h3>Entrega</h3>
+            <p>Apresentamos o resultado e orientamos os próximos passos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">05 / Dúvidas frequentes</div>
+          <h2 class="section-title">Antes de <span>começar.</span></h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item">
+            <button class="faq-question">
+              Quais serviços a YDR DIGITAL oferece?
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Trabalhamos com criação de sites, identidade visual,
+                social media, marketing, design gráfico e projetos
+                digitais personalizados.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Como posso solicitar um orçamento?
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Você pode preencher o formulário desta página.
+                Sua solicitação será organizada e aberta no WhatsApp
+                para que possamos conversar sobre o projeto.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              A YDR atende projetos personalizados?
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Sim. Cada solicitação é analisada para entender
+                os objetivos e as necessidades específicas do projeto.
+              </p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Como funciona o início de um projeto?
+              <span>＋</span>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Primeiro entendemos sua necessidade, depois alinhamos
+                o escopo, os detalhes e as condições antes de iniciar
+                o desenvolvimento.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTATO -->
+    <section id="contato">
+      <div class="container">
+        <div class="reveal">
+          <div class="section-label">06 / Vamos conversar</div>
+          <h2 class="section-title">Seu próximo projeto <span>começa aqui.</span></h2>
+          <p class="section-description">
+            Conte um pouco sobre sua ideia. Vamos conversar
+            sobre como transformá-la em uma solução digital.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="reveal">
+            <h3 style="font-family:var(--heading);font-size:25px;">
+              Vamos além do comum.
+            </h3>
+            <p style="color:var(--muted);font-size:13px;line-height:1.9;margin-top:15px;">
+              Entre em contato com a YDR DIGITAL para apresentar
+              seu projeto e conversar sobre as possibilidades.
+            </p>
+
+            <div class="contact-details">
+              <div class="contact-detail">
+                <span>Atendimento</span>
+                <strong>WhatsApp comercial</strong>
+              </div>
+              <div class="contact-detail">
+                <span>Contato</span>
+                <strong>+55 (67) 99689-2673</strong>
+              </div>
+              <div class="contact-detail">
+                <span>Especialidade</span>
+                <strong>Design, marketing e tecnologia</strong>
+              </div>
+            </div>
+          </div>
+
+          <form class="contact-form reveal delay-1" id="contactForm">
+            <h3>Apresente seu projeto.</h3>
+            <p>
+              Preencha os campos. Ao enviar, você poderá revisar
+              a mensagem antes de abrir o WhatsApp.
+            </p>
+
+            <div class="form-group">
+              <label for="name">Seu nome</label>
+              <input id="name" name="name" type="text" placeholder="Digite seu nome" required>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Serviço desejado</label>
+              <select id="service" name="service" required>
+                <option value="">Selecione um serviço</option>
+                <option>Criação de sites</option>
+                <option>Identidade visual</option>
+                <option>Social media</option>
+                <option>Marketing e publicidade</option>
+                <option>Design gráfico</option>
+                <option>Projeto personalizado</option>
+                <option>Outro assunto</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Conte sobre sua ideia</label>
+              <textarea id="message" name="message" placeholder="Descreva brevemente o que você precisa..." required></textarea>
+            </div>
+
+            <button type="submit" class="btn">
+              Continuar pelo WhatsApp ↗
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <div class="footer-top">
+        <div>
+          <a href="#inicio" class="brand">YDR<span>.</span></a>
+          <p class="footer-tagline">BEYOND THE ORDINARY.</p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#inicio">Início</a>
+          <a href="#sobre">Sobre</a>
+          <a href="#servicos">Serviços</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year"></span> YDR DIGITAL. Todos os direitos reservados.</span>
+        <span>DESIGN • STRATEGY • TECHNOLOGY</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLUTUANTE -->
+  <a
+    class="whatsapp-float"
+    href="https://wa.me/5567996892673"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Falar com a YDR DIGITAL pelo WhatsApp"
+    title="Fale conosco"
+  >◉</a>
+
+  <script>
+    /* ABERTURA: FECHA APÓS 5 SEGUNDOS */
+    (() => {
+      const intro = document.getElementById("intro");
+      const startTime = Date.now();
+      let closed = false;
+
+      function closeIntro() {
+        if (closed) return;
+        closed = true;
+
+        const elapsed = Date.now() - startTime;
+        const remaining = Math.max(0, 5000 - elapsed);
+
+        window.setTimeout(() => {
+          intro.classList.add("hide");
+          document.body.classList.remove("loading");
+        }, remaining);
+      }
+
+      window.setTimeout(closeIntro, 5000);
+    })();
+
+    /* MENU MOBILE */
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
+
+    menuToggle.addEventListener("click", () => {
+      const opened = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(opened));
+      menuToggle.textContent = opened ? "×" : "☰";
+    });
+
+    document.querySelectorAll(".nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    /* HEADER AO ROLAR */
+    const header = document.getElementById("header");
+
+    window.addEventListener("scroll", () => {
+      header.classList.toggle("scrolled", window.scrollY > 30);
+    }, { passive: true });
+
+    /* PARTÍCULAS */
+    const particleArea = document.getElementById("particles");
+
+    for (let i = 0; i < 35; i++) {
+      const particle = document.createElement("span");
+      particle.className = "particle";
+      particle.style.left = Math.random() * 100 + "%";
+      particle.style.animationDuration = (9 + Math.random() * 15) + "s";
+      particle.style.animationDelay = (-Math.random() * 20) + "s";
+      particleArea.appendChild(particle);
+    }
+
+    /* ANIMAÇÕES AO ENTRAR NA TELA */
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll(".reveal").forEach(element => {
+      observer.observe(element);
+    });
+
+    /* FAQ */
+    document.querySelectorAll(".faq-question").forEach(button => {
+      button.addEventListener("click", () => {
+        const item = button.closest(".faq-item");
+        const wasActive = item.classList.contains("active");
+
+        document.querySelectorAll(".faq-item").forEach(faq => {
+          faq.classList.remove("active");
+        });
+
+        if (!wasActive) {
+          item.classList.add("active");
+        }
+      });
+    });
+
+    /* FORMULÁRIO PARA WHATSAPP */
+    const contactForm = document.getElementById("contactForm");
+
+    contactForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const name = document.getElementById("name").value.trim();
+      const service = document.getElementById("service").value;
+      const message = document.getElementById("message").value.trim();
+
+      if (!name || !service || !message) {
+        alert("Preencha todos os campos antes de continuar.");
+        return;
+      }
+
+      const text =
+        "Olá, YDR DIGITAL!%0A%0A" +
+        "Meu nome: " + encodeURIComponent(name) + "%0A" +
+        "Serviço desejado: " + encodeURIComponent(service) + "%0A" +
+        "Sobre meu projeto: " + encodeURIComponent(message);
+
+      const whatsappURL = "https://wa.me/5567996892673?text=" + text;
+
+      window.open(whatsappURL, "_blank", "noopener,noreferrer");
+    });
+
+    /* ANO AUTOMÁTICO */
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+
+</body>
+</html>
